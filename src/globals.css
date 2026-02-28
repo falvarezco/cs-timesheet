@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-weekend: hsl(var(--weekend));
+  --color-weekend-foreground: hsl(var(--weekend-foreground));
+  --color-surface-alt: hsl(var(--surface-alt));
+  --color-border-strong: hsl(var(--border-strong));
+  --color-accent-muted: hsl(var(--accent-muted));
+  --color-text-muted: hsl(var(--text-muted));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Core — mapped from original theme object */
+  --background: 40 20% 96%;           /* #F8F7F4 */
+  --foreground: 30 7% 10%;            /* #1A1918 */
+  --card: 0 0% 100%;                  /* #FFFFFF */
+  --card-foreground: 30 7% 10%;       /* #1A1918 */
+  --popover: 0 0% 100%;
+  --popover-foreground: 30 7% 10%;
+  --primary: 114 37% 25%;             /* #2D5A27 */
+  --primary-foreground: 0 0% 100%;    /* white */
+  --secondary: 36 10% 94%;            /* #F2F1ED */
+  --secondary-foreground: 30 7% 10%;
+  --muted: 36 10% 94%;                /* #F2F1ED */
+  --muted-foreground: 27 4% 41%;      /* #6B6966 */
+  --accent: 100 26% 92%;              /* #E8F0E7 */
+  --accent-foreground: 114 37% 25%;   /* #2D5A27 */
+  --destructive: 8 67% 45%;           /* #C23B22 */
+  --destructive-foreground: 0 0% 100%;
+  --border: 38 11% 87%;               /* #E4E2DB */
+  --input: 38 11% 87%;                /* #E4E2DB */
+  --ring: 114 37% 25%;                /* #2D5A27 */
+  /* Custom domain tokens */
+  --weekend: 33 33% 97%;              /* #FBF8F3 */
+  --weekend-foreground: 33 7% 70%;    /* #B8B4AD */
+  --surface-alt: 36 10% 94%;          /* #F2F1ED */
+  --border-strong: 38 8% 80%;         /* #D1CFC7 */
+  --accent-muted: 114 28% 37%;        /* #4A7A44 */
+  --text-muted: 30 4% 60%;            /* #9C9994 */
+}
+
+.dark {
+  --background: 30 7% 8%;
+  --foreground: 40 20% 96%;
+  --card: 30 7% 12%;
+  --card-foreground: 40 20% 96%;
+  --popover: 30 7% 12%;
+  --popover-foreground: 40 20% 96%;
+  --primary: 114 37% 40%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 30 5% 18%;
+  --secondary-foreground: 40 20% 96%;
+  --muted: 30 5% 18%;
+  --muted-foreground: 30 4% 60%;
+  --accent: 114 20% 18%;
+  --accent-foreground: 114 37% 50%;
+  --destructive: 8 67% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 30 5% 22%;
+  --input: 30 5% 22%;
+  --ring: 114 37% 40%;
+  --weekend: 30 7% 10%;
+  --weekend-foreground: 30 4% 45%;
+  --surface-alt: 30 5% 15%;
+  --border-strong: 30 5% 28%;
+  --accent-muted: 114 28% 45%;
+  --text-muted: 30 4% 50%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    margin: 0;
+  }
+}
+
+@media print {
+  body {
+    margin: 0;
+    padding: 0;
+    background: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-container {
+    padding: 40px !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: white !important;
+  }
+
+  .print-container * {
+    break-inside: avoid;
+  }
+}
