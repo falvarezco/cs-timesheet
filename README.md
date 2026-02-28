@@ -2,6 +2,8 @@
 
 A clean, simple tool for generating monthly timesheets. Fill in your hours, preview the result, and export to PDF — all from the browser.
 
+![Timesheet Generator preview](docs/preview.png)
+
 ## Getting Started
 
 ```bash
